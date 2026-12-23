@@ -1,0 +1,256 @@
+/* ================= 创作规则 ================= */
+.stage-rules-frame {
+  container-type: inline-size;
+  overflow: auto;
+  height: 100%;
+}
+
+.stage-rules {
+  padding: var(--s-8) var(--s-12) var(--s-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  max-width: 920px;
+}
+
+.stage-rules-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-6);
+}
+
+.stage-rules-eyebrow {
+  font: 400 var(--fs-12)/1.4 var(--font-display);
+  letter-spacing: 0.16em;
+  color: var(--ink-3);
+}
+
+.stage-rules-title {
+  margin: var(--s-1) 0 0;
+  font: 600 var(--fs-30)/1.3 var(--font-display);
+  color: var(--ink);
+}
+
+.stage-rules-subtitle {
+  margin: var(--s-1) 0 0;
+  font-size: var(--fs-13, 13px);
+  color: var(--ink-3);
+}
+
+.stage-rules-card {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper, var(--sunken));
+  padding: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.stage-rules-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: center;
+}
+
+.stage-rules-input,
+.stage-rules-select,
+.stage-rules-textarea {
+  font: 400 var(--fs-13, 13px)/1.5 var(--font-ui);
+  color: var(--ink);
+  background: var(--sunken);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: var(--s-2) var(--s-3);
+}
+
+.stage-rules-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.stage-rules-textarea {
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.stage-rules-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s-2);
+}
+
+.stage-rules-btn {
+  font: 500 var(--fs-12)/1.4 var(--font-ui);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--sunken);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.stage-rules-btn--primary {
+  background: var(--accent, var(--ink));
+  color: var(--paper, var(--sunken));
+  border-color: transparent;
+}
+
+.stage-rules-btn--danger {
+  color: var(--danger);
+}
+
+.stage-rules-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.stage-rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.stage-rules-item {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--sunken);
+  padding: var(--s-3) var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.stage-rules-item--disabled {
+  opacity: 0.6;
+}
+
+.stage-rules-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.stage-rules-item-title {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font: 600 var(--fs-14)/1.4 var(--font-ui);
+  color: var(--ink);
+}
+
+.stage-rules-badge {
+  font: 500 var(--fs-12)/1.2 var(--font-ui);
+  padding: 2px var(--s-2);
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+
+.stage-rules-badge--block {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.stage-rules-item-body {
+  font: 400 var(--fs-13, 13px)/1.5 var(--font-ui);
+  color: var(--ink-2);
+  white-space: pre-wrap;
+}
+
+.stage-rules-empty {
+  padding: var(--s-6);
+  text-align: center;
+  color: var(--ink-3);
+  border: 1px dashed var(--rule);
+  border-radius: var(--radius);
+}
+
+.stage-rules-hits {
+  font-size: var(--fs-12);
+  color: var(--danger);
+}
+
+.stage-rules-stages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.stage-rules-stages-label {
+  font-size: var(--fs-12);
+  color: var(--ink-3);
+}
+
+.stage-rules-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  font: 500 var(--fs-12)/1.2 var(--font-ui);
+  padding: 4px var(--s-2);
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--sunken);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.stage-rules-stage-pill--active {
+  border-color: var(--accent, var(--ink));
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.stage-rules-apply-panel {
+  border-color: var(--accent, var(--ink));
+}
+
+.stage-rules-apply-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.stage-rules-apply-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 var(--fs-12)/1.4 var(--font-ui);
+  color: var(--ink-2);
+}
+
+.stage-rules-link-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: 500 var(--fs-12)/1.4 var(--font-ui);
+  color: var(--accent, var(--ink));
+  cursor: pointer;
+}
+
+.stage-rules-apply-checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+}
+
+.stage-rules-check-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font: 400 var(--fs-13, 13px)/1.4 var(--font-ui);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.stage-rules-apply-empty {
+  font-size: var(--fs-12);
+  color: var(--ink-3);
+}
+

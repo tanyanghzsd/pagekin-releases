@@ -1,0 +1,188 @@
+/* Material, research and lineage use the same list / detail visual hierarchy. */
+.stage-hist,.stage-kb { background:var(--paper) }
+.stage-hist-chapters,.stage-kb-docs { background:var(--surface) }
+.stage-kb-title,.stage-hist-title,.stage-hist-chapter-title,.stage-kb-doc-title {
+  font-weight:660; line-height:1.4; letter-spacing:-.01em;
+}
+.stage-hist-versions { background:var(--paper) }
+.stage-hist-list,.stage-hist-timeline { row-gap:4px }
+.stage-hist-chapter,.stage-hist-version,.stage-kb-doc { border-radius:10px; line-height:1.6 }
+.stage-hist-chapter[aria-current=true],.stage-kb-doc[aria-current=true] {
+  background:var(--accent-soft); color:var(--accent); font-weight:600;
+}
+.stage-hist-version[aria-pressed=true] { background:var(--accent-soft); border-color:transparent; box-shadow:none }
+.stage-hist-version[aria-pressed=true]:focus-visible { box-shadow:inset 0 0 0 2px var(--accent) }
+.stage-hist-no { font-weight:550; font-size:12px }
+.stage-hist-chapter-title { overflow-wrap:anywhere }
+.stage-hist-diff { background:var(--frame) }
+.stage-hist-page,.stage-kb-original { border-radius:15px; box-shadow:var(--shadow-panel) }
+.stage-kb-search-title { font-weight:650; font-size:15px }
+.stage-kb-result { background:var(--paper); border-radius:12px; padding:12px; overflow-wrap:anywhere }
+.stage-kb-search-box,.stage-kb-editor { border-radius:11px }
+.stage-kb-docs .pi-seg,.stage-kb-search-box { width:100% }
+.stage-kb-docs .pi-seg-item { padding-inline:6px }
+.stage-kb-reader,.stage-kb-editor { background-color:var(--paper) }
+.stage-kb-hint,.stage-hist-hint { text-align:center; color:var(--ink-3); line-height:1.8 }
+.stage-kb-hint:before,.stage-hist-hint:before,.pi-empty:not(:has(>svg)):before {
+  content:""; display:block; width:50px; height:50px; flex:none;
+  background:var(--accent-soft) url("./pages.svg") center/24px no-repeat;
+  margin:0 auto 8px; border-radius:16px;
+}
+.pi-empty { gap:9px; text-wrap:balance }
+.pi-empty-title { color:var(--ink); font-size:17px; font-weight:620 }
+.pi-empty-text { line-height:1.7; margin-bottom:5px }
+.pi-empty > svg { width:30px; height:30px; color:var(--accent) }
+.stage-plot-eyebrow,.stage-hist-eyebrow,.stage-kb-eyebrow,.stage-rules .stage-rules-eyebrow {
+  color:var(--accent); font:600 12px/1.5 var(--font-ui); letter-spacing:.06em;
+}
+.stage-plot,.stage-rules-frame .stage-rules {
+  padding:clamp(22px,4vh,44px) var(--gutter) 52px; gap:20px;
+}
+.stage-plot-head,.stage-rules .stage-rules-head { flex-wrap:wrap; align-items:center; gap:14px }
+.stage-plot-title,.stage-rules .stage-rules-title { font-size:28px; font-weight:680; letter-spacing:-.01em; margin:6px 0 }
+.stage-plot-tools { padding:12px 14px; border-radius:14px; background:var(--paper); box-shadow:var(--shadow-panel); border-bottom:none }
+.stage-plot-chapter-no,.stage-plot-stamp { font:550 12px/1.4 var(--font-num) }
+.stage-plot-grid-wrap,.stage-plot-detail,.stage-plot-recovery,.stage-plot-threads-card {
+  border-radius:14px; background:var(--paper);
+}
+.stage-plot-grid-wrap { box-shadow:0 0 0 1px var(--rule) }
+.stage-plot-cell:hover { background-color:var(--sunken) }
+.stage-plot-event { border-radius:8px }
+.stage-plot-thread { border-radius:11px }
+.stage-plot-thread-name { font-weight:600 }
+.stage-plot-records,.stage-plot-candidate { padding:16px; background:var(--paper); border-radius:15px }
+.stage-rules-frame .stage-rules { margin-inline:auto; max-width:1000px }
+.stage-rules .stage-rules-card,.stage-rules .stage-rules-apply-panel {
+  border:0; background:var(--paper); border-radius:16px; box-shadow:var(--shadow-panel); padding:20px;
+}
+.stage-rules :is(.stage-rules-input,.stage-rules-textarea,.stage-rules-select) {
+  background:var(--surface); border-color:var(--edge); border-radius:10px;
+}
+.stage-rules .stage-rules-btn { border-radius:10px; min-height:34px; padding-inline:14px; font-weight:550 }
+.stage-rules .stage-rules-btn--primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent) }
+.stage-rules .stage-rules-btn--primary:hover:not(:disabled) { background:var(--accent-hover) }
+.stage-rules .stage-rules-item { border-radius:13px; background:var(--surface) }
+.stage-rules .stage-rules-stage-pill--active { color:var(--accent); background:var(--accent-soft); border-color:var(--accent-line) }
+@container (width<720px) {
+  .stage-kb-docs { padding-inline:10px }
+  .stage-kb-docs .pi-seg-item { font-size:11px; padding-inline:3px }
+  .stage-plot,.stage-rules-frame .stage-rules { padding-inline:18px }
+}
+
+/* Search above the source text. Result cards scroll independently of the editor. */
+.stage-kb-frame .stage-kb {
+  grid-template-columns:clamp(208px,22cqw,292px) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr);
+}
+.stage-kb .stage-kb-docs { grid-area:1/1/3/2; overflow:auto }
+.stage-kb-docs .stage-kb-list { min-height:100px }
+.stage-kb-docs > :not(.stage-kb-list) { flex-shrink:0 }
+.stage-kb .stage-kb-reader { grid-area:2/2; padding:24px clamp(18px,3cqw,54px) 42px }
+.stage-kb-reader .stage-kb-editor { flex:1; min-height:300px; padding:20px 22px; background:var(--surface); line-height:1.9; border-radius:6px }
+.stage-kb .stage-kb-search {
+  grid-area:1/2; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center;
+  padding:16px clamp(18px,3cqw,54px) 10px; gap:6px 20px; max-height:40vh; overflow:auto;
+  border:0; border-bottom:1px solid var(--rule); background:var(--paper);
+}
+.stage-kb-search .stage-kb-search-box { background:var(--surface); border-radius:7px; min-width:0 }
+.stage-kb-search > :not(.stage-kb-search-title,.stage-kb-search-box) { grid-column:1/-1 }
+.stage-kb-search .stage-kb-results { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr)); gap:9px; overflow:visible }
+.stage-kb-search .stage-kb-results:empty { display:none }
+.stage-kb-search .stage-kb-result { background:var(--surface); border-radius:7px }
+.stage-kb-title,.stage-hist-title,.stage-kb-doc-title,.stage-hist-chapter-title { font-family:var(--book-face); letter-spacing:.025em }
+
+/* Keep chapter scrolling vertical, lay versions across the top of a full width diff. */
+.stage-hist-frame .stage-hist:not(.stage-hist--empty) {
+  grid-template-columns:clamp(168px,20cqw,264px) minmax(0,1fr); grid-template-rows:auto minmax(0,1fr);
+}
+.stage-hist .stage-hist-chapters { grid-area:1/1/3/2 }
+.stage-hist-list .stage-hist-chapter { height:36px; border-radius:5px; font-size:13px; padding-block:5px }
+.stage-hist .stage-hist-versions {
+  grid-area:1/2; max-height:35vh; display:grid; grid-template-columns:auto minmax(0,1fr);
+  gap:6px 12px; align-items:center; padding:16px 26px;
+  border:0; border-bottom:1px solid var(--rule);
+}
+.stage-hist-versions > * { grid-column:1/-1; margin:0; min-width:0 }
+.stage-hist-versions .stage-hist-eyebrow { grid-column:1 }
+.stage-hist-versions .stage-hist-chapter-title { grid-column:2 }
+.stage-hist-versions .stage-hist-timeline {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(min(224px,100%),1fr)); gap:6px 12px; overflow:auto; padding:3px;
+}
+.stage-hist-timeline:before { content:none }
+.stage-hist-timeline .stage-hist-version { border-radius:6px; border-color:var(--rule); background:var(--surface); height:100%; margin:0 }
+.stage-hist-timeline .stage-hist-version:hover { background:var(--surface-2) }
+.stage-hist-timeline .stage-hist-version[aria-pressed=true] { border-color:var(--accent-line); background:var(--accent-soft) }
+.stage-hist-diff { grid-area:2/2; background:var(--paper) }
+.stage-hist-diff .stage-hist-page { padding:10px 0; box-shadow:none; border-radius:0 }
+
+/* Rules and their test area stay together, beside the saved rules. */
+.stage-rules-frame .stage-rules { max-width:1410px }
+.stage-plot-title,.stage-rules .stage-rules-title { font:650 28px/1.45 var(--book-face); letter-spacing:.025em }
+.stage-rules-frame .stage-rules-card,.stage-rules-frame .stage-rules-item,.stage-plot-tools,.stage-plot-grid-wrap,.stage-plot-detail { border-radius:9px }
+.stage-rules .stage-rules-item { background:var(--paper); border:1px solid var(--rule); padding:16px; min-width:0 }
+.stage-rules .stage-rules-actions { flex-wrap:wrap }
+@container (min-width:915px) {
+  .stage-rules-frame .stage-rules {
+    display:grid; grid-template-columns:minmax(340px,41fr) minmax(0,59fr); align-items:start;
+    gap:20px 24px;
+  }
+  .stage-rules > * { grid-column:1/-1; min-width:0 }
+  .stage-rules > .stage-rules-card:not(.stage-rules-apply-panel) { grid-column:1 }
+  .stage-rules > .stage-rules-list { grid-column:2; grid-row:2/span 2 }
+  .stage-rules:has(.stage-rules-apply-panel) > .stage-rules-list { grid-row:3/span 2 }
+  .stage-rules-form-row > :is(.stage-rules-select,.stage-rules-input) { width:100%; flex:1 1 100%; min-width:0 }
+  .stage-rules .stage-rules-card:has(.stage-rules-form-row) .stage-rules-textarea { min-height:132px }
+  .stage-rules .stage-rules-list { max-height:calc(100vh - 265px); min-height:200px; overflow:auto; padding:1px 5px 4px 1px }
+}
+@container (min-width:1050px) {
+  .stage-plot:has(.stage-plot-grid-wrap) {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(250px,30%); gap:16px 20px; align-items:start;
+  }
+  .stage-plot > * { grid-column:1/-1; min-width:0 }
+  .stage-plot:has(.stage-plot-detail) .stage-plot-grid-wrap { grid-column:1 }
+  .stage-plot:has(.stage-plot-grid-wrap) .stage-plot-detail {
+    grid-column:2; grid-template-columns:minmax(0,1fr); gap:14px; padding:20px;
+  }
+  .stage-plot-detail > * { grid-column:1; min-width:0; overflow-wrap:anywhere }
+  .stage-plot:has(.stage-plot-grid-wrap) .stage-plot-head { grid-column:1/-1 }
+  .stage-plot-head > div:first-child { display:flex; align-items:center; gap:18px }
+  .stage-plot-title { margin:0 }
+}
+@container (max-width:680px) {
+  .stage-kb-frame .stage-kb { grid-template-columns:184px minmax(0,1fr) }
+  .stage-kb .stage-kb-search { grid-template-columns:minmax(0,1fr); padding:12px }
+  .stage-hist-frame .stage-hist:not(.stage-hist--empty) { grid-template-columns:152px minmax(0,1fr) }
+  .stage-hist .stage-hist-versions { padding:12px }
+}
+
+
+.stage-hist-list .stage-hist-chapter { grid-template-columns:4.5ch minmax(0,1fr) auto; gap:5px; padding-inline:6px }
+.stage-hist .stage-hist-no { white-space:nowrap }
+.stage-hist-versions { min-width:0 }
+.stage-hist-timeline > li { min-width:0 }
+.stage-kb-search .stage-kb-results { min-height:min-content }
+.stage-kb-search .stage-kb-results:not(:empty) { align-items:start; padding-block:6px }
+.stage-kb-search .stage-kb-results > li { min-width:0 }
+.stage-plot-event { overflow-wrap:anywhere }
+.stage-plot-detail .stage-plot-sources { flex-wrap:wrap; max-width:100% }
+
+/* Character dossiers and the relationship graph share the roster, but the
+   graph still has the entire canvas. Longer background and notes span columns. */
+.cast-body { background:var(--paper) }
+.cast-roster { background:var(--surface) }
+.cast-roster .cast-row { border-radius:6px }
+.cast-roster .cast-row[aria-pressed=true] { color:var(--accent); background:var(--accent-soft); box-shadow:inset 3px 0 var(--accent) }
+.cast-profile-head { padding-block:19px 14px; border-bottom:none; flex:none }
+.cast-profile-name { font:650 26px/1.4 var(--book-face) }
+.cast-profile .cast-view-switch { padding-block:10px 15px }
+.cast-profile .cast-view-switch .pi-seg { flex-wrap:wrap }
+.cast-profile .cast-input { background-color:var(--surface); border-radius:6px }
+.cast-profile .cast-textarea { line-height:1.7 }
+@container (min-width:980px) {
+  .cast-body { grid-template-columns:clamp(248px,22cqw,312px) minmax(0,1fr) }
+  .cast-profile-body .cast-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 24px }
+  .cast-grid:has(.cast-row-fields) > .cast-field:has(textarea[rows="4"]),
+  .cast-grid:has(.cast-row-fields) > .cast-field:last-child { grid-column:1/-1 }
+  .cast-grid .cast-row-fields { padding-bottom:19px; border-bottom:1px solid var(--rule) }
+}
+

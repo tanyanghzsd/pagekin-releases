@@ -1,0 +1,211 @@
+/* Shared colors, type and depth. Preserve the writer's font preferences. */
+:root, .paper-ink.paper-ink {
+  --dock:#173631;
+  --dock-text:#f3f6eb;
+  --dock-muted:#afc7bf;
+  --gold:#efd49a;
+  --seal:#ae422b;
+  --frame: #efeee9;
+  --surface: #f6f5f0;
+  --surface-2: #e8e8e1;
+  --paper: #fff;
+  --layer: #fff;
+  --ink: #202e2c;
+  --ink-2: #485552;
+  --ink-3: #63706d;
+  --ink-4: #7a827e;
+  --accent: #12695b;
+  --accent-hover: #0d5148;
+  --accent-ink: #fff;
+  --accent-rgb: 18,105,91;
+  --ok: #24744c;
+  --warn: #98560a;
+  --danger: #bf3436;
+  --danger-ink: #fff;
+  --scrim: #06191e52;
+  --pane: #ecefe9;
+  --scene: url("./dawn.webp");
+  --glint: #ffffffab;
+  --ambient: #1739410d;
+  --book-heading: #153c36;
+  --nuance: #384f49;
+  --accent-soft: rgba(var(--accent-rgb), 10%);
+  --accent-track: rgba(var(--accent-rgb), 20%);
+  --accent-line: rgba(var(--accent-rgb), 43%);
+  --accent-press: color-mix(in srgb, var(--accent-hover) 86%, var(--ink));
+  --ok-soft: color-mix(in srgb,var(--ok) 10%,transparent);
+  --warn-soft: color-mix(in srgb,var(--warn) 10%,transparent);
+  --danger-soft: color-mix(in srgb,var(--danger) 9%,transparent);
+  --danger-line: color-mix(in srgb,var(--danger) 42%,transparent);
+  --rule: color-mix(in srgb, var(--ink) 9%, transparent);
+  --rule-strong: color-mix(in srgb, var(--ink) 17%, transparent);
+  --track: color-mix(in srgb, var(--ink) 12%, transparent);
+  --edge: var(--rule-strong);
+  --edge-strong: color-mix(in srgb, var(--ink) 33%, transparent);
+  --sunken: color-mix(in srgb, var(--ink) 5%, transparent);
+  --radius-sm: 7px;
+  --radius: 9px;
+  --radius-control: 7px;
+  --radius-lg: 13px;
+  --radius-panel: 11px;
+  --shadow-button: 0 1px 3px var(--ambient), 0 1px 1px var(--rule);
+  --shadow-panel: 0 0 0 1px var(--rule), 0 4px 16px -5px var(--ambient);
+  --shadow-pop: 0 0 0 1px var(--rule),0 4px 9px -4px var(--ambient),0 16px 46px -12px #071a2338;
+  --shadow-dialog: 0 0 0 1px var(--rule),0 8px 28px -9px #051a2224,0 34px 98px -23px #051a224a;
+  --focus-ring: 0 0 0 2px var(--paper),0 0 0 4px var(--accent);
+  --book-face: 'Noto Serif SC','Songti SC',serif;
+  --dur-fast: 130ms;
+  --dur: 215ms;
+  --ease: cubic-bezier(.22,.77,.21,1);
+}
+html.dark, .paper-ink.paper-ink[data-theme=dark], [data-theme=dark] .paper-ink.paper-ink {
+  --dock:#0e1a19;
+  --seal:#f19c81;
+  --frame: #111817;
+  --surface: #171f1e;
+  --surface-2: #293533;
+  --paper: #202928;
+  --layer: #252f2e;
+  --pane: #1b2423;
+  --ink: #eef3f4;
+  --ink-2: #c0cbcd;
+  --ink-3: #9dacae;
+  --ink-4: #89999d;
+  --accent: #87d4bd;
+  --accent-rgb: 135,212,189;
+  --accent-hover: #9ce5d0;
+  --accent-ink: #062e2b;
+  --ok: #8adab3;
+  --warn: #f9ba71;
+  --danger: #ff938d;
+  --danger-ink: #3c1116;
+  --glint: #ffffff0a;
+  --ambient: #0004;
+  --scrim: #03090d85;
+  --scene: url("./dusk.webp");
+  --book-heading: #f0faf8;
+  --nuance: #c3dbdc;
+  --shadow-pop: 0 0 0 1px var(--track),0 16px 46px -10px #000b;
+  --shadow-dialog: 0 0 0 1px var(--rule-strong),0 32px 86px -20px #000e;
+}
+:root:root, html.dark, .paper-ink.paper-ink {
+  --color-bg: var(--surface);
+  --color-sidebar: var(--pane);
+  --color-panel: var(--paper);
+  --color-text: var(--ink);
+  --color-text-secondary: var(--ink-2);
+  --color-text-muted: var(--ink-3);
+  --color-border: var(--rule-strong);
+  --color-hover: var(--sunken);
+  --color-active: var(--accent-soft);
+  --color-accent: var(--accent);
+  --color-accent-rgb: var(--accent-rgb);
+  --color-editor-bg: var(--paper);
+  --color-editor-caret: var(--accent);
+  --color-error: var(--danger);
+  --color-error-text: var(--danger);
+  --color-success-text: var(--ok);
+  --color-warning-text: var(--warn);
+  --color-info: var(--accent);
+  --color-badge-bg: var(--accent-soft);
+  --color-badge-text: var(--accent);
+  --color-tooltip-bg: var(--ink);
+  --color-tooltip-text: var(--paper);
+  --shadow-popover: var(--shadow-pop);
+}
+.paper-ink.paper-ink {
+  --font-display: var(--font-ui);
+  --font-num: "Inter",var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
+}
+body { background:var(--frame) !important }
+.paper-ink ::selection { background:var(--accent-track); color:inherit }
+.paper-ink :where(input,textarea,select) { caret-color:var(--accent); accent-color:var(--accent) }
+.paper-ink :where(input,textarea)::placeholder { opacity:1 }
+.paper-ink .pi-btn { letter-spacing:.005em; font-variant-numeric:tabular-nums }
+.paper-ink .pi-btn--primary:not(:disabled) {
+  background:var(--accent); border-color:transparent;
+  --pi-shadow:0 1px 2px var(--ambient),0 4px 10px -6px var(--accent-line);
+}
+.paper-ink .pi-btn--primary:hover:not(:disabled,:active,[aria-expanded=true]) {
+  background:var(--accent-hover); --pi-shadow:0 3px 8px -3px var(--accent-line);
+}
+.paper-ink .pi-btn--primary:is(:active,[aria-expanded=true]):not(:disabled) {
+  background:var(--accent-press); transform:scale(.98);
+}
+.paper-ink .pi-btn--secondary:not(:disabled,:active,[aria-expanded=true],[aria-pressed=true],[aria-selected=true]) {
+  background:var(--paper); border-color:var(--edge); --pi-shadow:0 1px 2px var(--ambient);
+}
+.paper-ink .pi-btn--secondary:hover:not(:disabled,:active,[aria-expanded=true],[aria-pressed=true],[aria-selected=true]) {
+  background:var(--surface); --pi-shadow:var(--shadow-button); border-color:var(--edge-strong);
+}
+.paper-ink .pi-btn--secondary:is([aria-pressed=true],[aria-selected=true]) {
+  background:var(--accent-soft); border-color:var(--accent-line); color:var(--accent);
+}
+.paper-ink .pi-btn--icon { --pi-radius:9px }
+.paper-ink .pi-btn--icon > svg { stroke-width:1.8 }
+.paper-ink .pi-btn--danger-solid { --pi-radius:var(--radius-control) }
+.pi-input, .stage-select {
+  background-color:var(--paper); box-shadow:inset 0 1px 2px var(--ambient);
+  border-color:var(--edge); border-radius:var(--radius-control);
+}
+.pi-input:focus-visible, .stage-select:focus-visible {
+  box-shadow:0 0 0 3px var(--accent-soft); border-color:var(--accent); outline:none;
+}
+.pi-seg { padding:3px; background:var(--sunken); border-radius:10px }
+.pi-seg-item[aria-pressed=true] { color:var(--accent); font-weight:600 }
+.pi-notice { border:1px solid var(--rule); background:var(--paper); border-radius:14px; padding:14px 16px }
+.pi-notice[data-tone=info] { --pi-tone:var(--accent) }
+.pi-notice-title { letter-spacing:normal }
+.pi-notice-text { line-height:1.65 }
+.pi-notice-actions { margin-top:2px }
+.pi-scrim, .stage-palette-scrim { backdrop-filter:blur(9px) saturate(115%); background:var(--scrim) }
+.pi-dialog { border-radius:22px }
+.pi-dialog-head { padding:24px 26px 14px }
+.pi-dialog-heading { gap:6px }
+.pi-dialog-title { letter-spacing:0; font-weight:660 }
+.pi-dialog-sub { font-size:13px; line-height:1.65 }
+.pi-dialog-body { padding-inline:26px }
+.pi-dialog-foot { padding:16px 24px; background:var(--surface) }
+.pi-dialog-close { background-color:var(--sunken); border-radius:50% }
+.pi-menu, .pi-popover, .stage-palette {
+  background:color-mix(in srgb,var(--layer) 92%,transparent);
+  backdrop-filter:blur(28px) saturate(150%); box-shadow:var(--shadow-pop);
+}
+.pi-menu { padding:6px; border-radius:14px }
+.pi-menu-item { border-radius:8px }
+.pi-menu-item:not([data-tone=danger],:disabled):is(:hover,:focus-visible) { background:var(--accent-soft) }
+.pi-sheet-title { font-size:16px }
+.pi-sheet-head { padding:18px 18px 14px }
+.pi-sheet--segmented .pi-sheet-tab[aria-selected=true] { color:var(--accent); font-weight:600 }
+.pi-sheet-foot { background:var(--paper) }
+@media (prefers-reduced-motion:reduce) {
+  .paper-ink, .paper-ink * { --dur:1ms; --dur-fast:1ms }
+  .paper-ink *, .ai-writer-initial-loader * { transition-duration:0s !important; animation-duration:.01ms !important; animation-iteration-count:1 !important }
+}
+/* Static mark during startup. */
+.ai-writer-initial-loader.ai-writer-initial-loader { background:var(--frame); gap:14px }
+.ai-writer-initial-loader .ai-writer-core-container { width:60px; height:60px; background:var(--accent); border-radius:17px; margin:0; box-shadow:var(--shadow-pop) }
+.ai-writer-initial-loader .ai-writer-core { filter:brightness(0) invert(1); width:34px; height:38px; background:url("./pagekin-mark-BHYWzOYf.svg") center/contain no-repeat; animation:none; border-radius:0 }
+.ai-writer-initial-loader .ai-writer-ring,.ai-writer-initial-loader .ai-writer-ring-inner { display:none }
+.ai-writer-initial-loader .ai-writer-text { background:none; color:var(--ink-2); animation:none; font:500 13px/1.6 'Noto Sans SC',sans-serif; letter-spacing:.1em }
+
+
+/* Some legacy forms use white captions even at night. Keep sufficient contrast
+   on their solid buttons without dimming the newer two-color controls. */
+.stage-shell[data-theme=dark], .pi-overlay-host[data-theme=dark] {
+  --stage-legacy-accent:#347a70;
+}
+.paper-ink.pi-overlay-host[data-theme=dark] { --color-accent:var(--stage-legacy-accent) }
+.paper-ink .pi-split:not(.pi-split--main-off) { box-shadow:var(--shadow-button) }
+.paper-ink .pi-split > .pi-btn--primary:not(:disabled) { --pi-shadow:0 0 transparent; transform:none }
+.paper-ink .pi-split--main-off > .pi-split-toggle:not(:disabled) {
+  background:var(--wash); color:var(--ink-2);
+}
+.paper-ink .pi-split--main-off > .pi-split-toggle:hover:not(:disabled) { background:var(--wash-strong) }
+@media (prefers-reduced-transparency:reduce) {
+  .pi-menu,.pi-popover,.stage-palette { background:var(--layer); backdrop-filter:none }
+  .pi-scrim,.stage-palette-scrim { backdrop-filter:none }
+}
+

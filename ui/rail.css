@@ -1,0 +1,75 @@
+/* A fixed narrow tool rail and an independently scrollable chapter index. */
+.pk-side-read {display:none}
+.stage-chapter:has(.pk-side-read) {position:relative}
+.stage-frame:has(.pk-desk-switch) .stage-chapter:is(:hover,:focus-visible) .pk-side-read {
+  display:grid;place-items:center;position:absolute;right:3px;top:3px;min-width:36px;
+  color:var(--accent-ink);background:var(--accent);border-radius:6px;
+  padding:0 5px;height:24px;font:530 11px/1.4 var(--font-ui);cursor:pointer
+}
+.pk-side-read:before {content:attr(data-label)}
+.stage-frame:has(.pk-desk-switch) .stage-chapter:is(:hover,:focus-visible):has(.pk-side-read) .stage-chapter-status {visibility:hidden}
+.stage-frame .stage-spine,.stage-frame .stage-spine:lang(en),.stage-frame .stage-spine:has(>.stage-chapters) {
+  --rail:78px; --index:clamp(190px,16vw,276px);
+  --tool:clamp(49px,7.6vh,68px); --unit:clamp(1px,.5vh,6px);
+  flex:none;overflow:hidden;grid-template-rows:calc(var(--tool) + 16px) auto 17px auto minmax(6px,1fr) auto auto;
+}
+.stage-frame .stage-spine:lang(en){--rail:98px}
+.stage-spine [class*=stage-spine-label] {display:none}
+.stage-spine .stage-stages,.stage-spine .stage-resources {display:flex;flex-direction:column;gap:var(--unit);padding:0 9px;margin:0}
+.stage-spine .stage-resources {position:relative}
+.stage-spine .stage-resources:before {content:"";position:absolute;top:-9px;left:20px;right:20px;height:1px;background:#ffffff26}
+.stage-spine .stage-spine-foot {margin:0;padding:var(--unit) 9px 8px;border:none;grid-row:7}
+.stage-frame .stage-spine .stage-spine-foot {grid-row:7}
+.stage-spine .pk-atlas-trigger,.stage-frame .stage-spine .stage-row,.stage-spine .pk-fold {
+  display:flex;min-width:0;min-height:0;height:var(--tool);border:0;background:transparent;
+  color:var(--dock-muted);align-items:center;justify-content:center;flex-direction:column;position:relative;
+  padding:0;gap:5px;border-radius:12px;cursor:pointer;font:530 12px/1.2 var(--font-ui)
+}
+.stage-spine .pk-atlas-trigger {grid-area:1/1;align-self:center;margin:0 9px;color:var(--gold)}
+.stage-spine .pk-fold {grid-area:6/1;font-size:11px;height:33px;flex-direction:row;margin:0 8px;gap:0}
+.stage-spine .pk-fold svg {flex:none}
+.stage-spine .stage-row svg {width:21px;height:21px;color:inherit}
+.stage-frame .stage-spine .stage-row .stage-row-meta {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.stage-frame .stage-spine :is(.stage-row-name,.stage-row-label) {font:inherit;letter-spacing:.05em;text-align:center}
+.stage-frame .stage-spine :is(.stage-row,.pk-atlas-trigger,.pk-fold):hover {background:#ffffff13;color:#fff}
+.stage-frame .stage-spine .stage-row[aria-current=page] {color:#fff;background:#ffffff20;box-shadow:none}
+.stage-frame .stage-spine .stage-row[aria-current=page] svg {color:var(--gold)}
+.stage-frame .stage-spine .stage-row[aria-current=page]:before {content:"";position:absolute;width:3px;top:25%;bottom:25%;left:-9px;background:var(--gold);border-radius:0 2px 2px 0}
+.stage-spine :is(.pk-fold,.pk-atlas-trigger):focus-visible {outline:2px solid var(--gold)}
+.stage-frame .stage-spine[data-folded] {width:var(--rail);grid-template-columns:var(--rail);background:var(--dock)}
+/* The recycle bin lives in the chapter column. Its button must leave the
+   keyboard order too when a resource page removes that column. */
+.stage-spine:not(:has(> .stage-chapters)) .stage-spine-trash,
+.stage-spine[data-folded] :is(.pk-index-head,.stage-chapters,.stage-spine-trash) {display:none}
+.stage-spine .pk-index-head {align-self:stretch;position:relative}
+.stage-spine .pk-index-head:before {content:"";width:3px;height:14px;border-radius:5px;background:var(--accent);margin-right:5px}
+.stage-spine .stage-chapters {padding-top:6px}
+.stage-spine .pk-index-scroll {padding-inline:9px}
+.stage-spine .stage-chapter[aria-current=page] {background:var(--paper);color:var(--accent);box-shadow:inset 3px 0 var(--accent),var(--shadow-button)}
+.stage-spine .stage-chapter-list .stage-chapter {border-radius:7px}
+.stage-chapter-title {letter-spacing:.01em}
+@media(max-width:1160px){
+  .stage-frame .stage-spine,.stage-frame .stage-spine:has(>.stage-chapters) {--rail:68px;--index:181px}
+  .stage-spine .pk-index-scroll {padding-inline:5px}
+}
+@media(max-width:920px){
+  .stage-frame .stage-spine,.stage-frame .stage-spine:has(>.stage-chapters) {--rail:59px;--index:161px}
+  .stage-frame .stage-spine .stage-row {font-size:11px}
+  .stage-spine .stage-stages,.stage-spine .stage-resources {padding-inline:5px}
+}
+@media(max-height:680px){
+  .stage-frame .stage-spine,.stage-frame .stage-spine:has(>.stage-chapters){--tool:clamp(38px,7.6vh,50px);--unit:1px}
+  .stage-spine .pk-atlas-trigger,.stage-frame .stage-spine .stage-row {font-size:11px;gap:3px}
+  .stage-spine .stage-row svg {width:17px;height:17px}
+  .stage-spine .pk-fold {height:24px}
+}
+@media(max-height:550px){
+  .stage-frame .stage-spine,.stage-frame .stage-spine:has(>.stage-chapters){--tool:clamp(26px,7.2vh,40px);--unit:1px;overflow-y:auto}
+  .stage-frame .stage-spine .stage-row svg,.pk-atlas-trigger svg {display:none}
+}
+@media(max-width:620px) {
+  .stage-frame .stage-spine:has(>.stage-chapters) {--index:150px}
+  .stage-frame .stage-spine:lang(en) {--rail:78px}
+  .stage-spine .pk-index-head:before {display:none}
+}
+

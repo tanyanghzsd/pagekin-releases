@@ -1,0 +1,115 @@
+/* Preferences, model lists, project backups and legacy tools. */
+.stage-settings { background:var(--surface); container-type:inline-size }
+.stage-set-nav {
+  background:var(--paper); width:clamp(210px,21cqw,258px); padding:18px 13px; gap:2px;
+}
+.stage-set-nav-title { font-size:23px; font-weight:680; margin:6px 12px 18px; letter-spacing:-.02em }
+.stage-set-group { gap:3px; margin-bottom:19px }
+.stage-set-group-label { margin-left:2px; padding-bottom:5px }
+.stage-set-link { border-radius:10px; gap:8px; color:var(--ink-2); min-height:37px; padding-inline:12px; font-size:13.5px }
+.stage-set-link[aria-current=page] { background:var(--accent-soft); box-shadow:none; font-weight:620; color:var(--accent) }
+.stage-set-link:hover:not([aria-current]) { color:var(--ink); background:var(--sunken) }
+.stage-set-link[aria-current=page]:focus-visible { box-shadow:inset 0 0 0 2px var(--accent) }
+.stage-set-back { color:var(--accent) }
+.stage-set-inner { padding:clamp(25px,5vh,54px) clamp(22px,4.6cqw,56px) 64px; max-width:890px; gap:24px }
+.stage-set-head { gap:12px 18px }
+.stage-set-titleline { flex-wrap:wrap; gap:9px }
+.stage-set-title { font-weight:680; font-size:28px; letter-spacing:-.01em }
+.stage-set-lede { margin-top:8px; line-height:1.7; color:var(--ink-3); font-size:13px }
+.stage-set-card,.stage-set-model,.stage-set-rows:not(.stage-set-card *):not(:empty) {
+  background:var(--paper); border-radius:16px; box-shadow:var(--shadow-panel);
+}
+.stage-set-rows:not(.stage-set-card *):not(:empty) { padding:4px 21px }
+.stage-set-rows:not(.stage-set-card *) > .stage-set-row:first-child { padding-top:14px }
+.stage-set-row { gap:12px 20px; padding-block:17px }
+.stage-set-row-title { font-weight:570 }
+.stage-set-row-desc { color:var(--ink-3); line-height:1.65; text-wrap:pretty }
+.stage-set-row-ctl { min-width:0; max-width:100%; flex-wrap:wrap }
+.stage-set-row-ctl .stage-select { max-width:100%; width:clamp(178px,20vw,230px) }
+.stage-set-themes { display:flex; flex-wrap:wrap; gap:12px }
+.stage-set-theme {
+  padding:14px; width:144px; background:var(--surface); border-radius:13px;
+}
+.stage-set-theme[aria-checked=true] { background:var(--accent-soft); border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) }
+.stage-set-theme[aria-checked=true]:focus-visible { box-shadow:var(--focus-ring) }
+.stage-set-models { gap:12px }
+.stage-set-model { padding:17px 18px }
+.stage-set-model-name { font-size:14px }
+.stage-set-required { font-size:11px; font-weight:550; letter-spacing:0 }
+.stage-set-about-name { font-size:26px; font-weight:670 }
+.stage-set-about-text { line-height:1.75 }
+.stage-set-about-version { color:var(--ink-3); font-family:var(--font-num) }
+.stage-set-body :where(input:not([type=checkbox],[type=radio],[type=color],[type=range]),textarea,select):not(.pi-input,.stage-select) {
+  border-radius:9px;
+}
+.pi-dialog--legacy,.pi-overlay-host [role=dialog] { background-color:var(--layer); color:var(--ink) }
+.pi-dialog--legacy :is(textarea,select,input[type=text],input[type=number]) { border-radius:9px }
+.pi-dialog--legacy :where(button:not(.pi-btn)) { transition:background-color var(--dur-fast),color var(--dur-fast) }
+.stage-set-body :where(button,input,textarea,select):focus-visible,.pi-dialog--legacy :where(button,input,select,textarea):focus-visible {
+  outline:2px solid var(--accent); outline-offset:2px;
+}
+@container (width<900px) {
+  .stage-set-nav { width:202px; padding-inline:10px }
+  .stage-set-inner { padding-inline:23px }
+  .stage-set-row { gap:10px 14px }
+  .stage-set-card { padding:17px }
+  .stage-set-row-ctl .stage-select { width:176px }
+}
+@container (width<760px) {
+  .stage-set-nav { width:174px; padding-inline:8px }
+  .stage-set-link { font-size:12px; padding-inline:8px }
+  .stage-set-inner { padding-inline:18px }
+  .stage-set-row > div:first-child { flex-basis:150px }
+  .stage-set-row-ctl { justify-content:flex-start }
+}
+@media (max-height:740px) {
+  .stage-set-nav { padding-top:10px }
+  .stage-set-link { min-height:32px; height:32px }
+  .stage-set-group { margin-bottom:12px }
+  .stage-set-nav-title { margin:3px 10px 12px; font-size:20px }
+}
+
+/* A compact index, with room for model lists and paired appearance controls. */
+.stage-settings { --options:clamp(182px,17cqw,222px) }
+.stage-settings .stage-set-nav { width:var(--options); background:var(--surface); padding-inline:11px; border-right:1px solid var(--rule) }
+.stage-set-nav .stage-set-nav-title { font:650 24px/1.42 var(--book-face); margin:5px 12px 17px }
+.stage-set-nav .stage-set-link { border-radius:6px; padding-inline:10px; min-height:35px }
+.stage-set-nav .stage-set-link[aria-current=page] { box-shadow:inset 3px 0 var(--accent) }
+.stage-set-nav .stage-set-group-label { color:var(--ink-3); letter-spacing:.08em }
+.stage-set-body { background:var(--paper); container:prefs / inline-size }
+.stage-set-inner { max-width:1160px; padding:clamp(24px,4vh,42px) clamp(22px,4cqw,60px) 46px; gap:20px }
+.stage-set-head { border-bottom:1px solid var(--rule); padding-bottom:16px; align-items:center; flex-wrap:wrap }
+.stage-set-title { font:650 28px/1.38 var(--book-face) }
+.stage-set-rows:not(.stage-set-card *):not(:empty) { border-radius:0; box-shadow:none; padding:0 }
+.stage-set-model,.stage-set-card { border-radius:9px }
+.stage-set-row-ctl .stage-select { background-color:var(--surface) }
+.stage-set-row:has(.stage-set-themes) { align-items:center; justify-content:space-between }
+.stage-set-themes .stage-set-theme {
+  width:clamp(160px,20cqw,238px); min-height:85px; border-radius:8px; padding:14px; gap:0 9px;
+  background:linear-gradient(to right,#f1f5ec 20%,#f1f5ece0 55%,transparent 100%),url("./dawn.webp") right center/cover;
+  color:#19352e; align-content:center;
+}
+.stage-set-themes .stage-set-theme:nth-child(2) {
+  background:linear-gradient(to right,#152737 20%,#152737cc 56%,transparent),url("./dusk.webp") right center/cover;
+  color:#f3f6ef;
+}
+.stage-set-themes .stage-set-theme :is(svg,.stage-set-theme-desc) { color:inherit }
+.stage-set-themes .stage-set-theme[aria-checked=true] { outline:2px solid var(--accent); outline-offset:2px; box-shadow:none; border-color:transparent }
+.stage-set-themes .stage-set-theme:focus-visible { box-shadow:0 0 0 5px var(--accent-line) }
+@container prefs (min-width:775px) {
+  .stage-set-rows:has(.stage-set-themes) {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(24px,4cqw,56px);
+  }
+  .stage-set-rows:has(.stage-set-themes) > .stage-set-row { min-width:0; padding-block:19px; align-content:flex-start; row-gap:10px }
+  .stage-set-rows .stage-set-row:has(.stage-set-themes) { grid-column:1/-1; padding-top:4px }
+  .stage-set-rows:has(.stage-set-themes) .stage-set-row:has(.stage-select) > div:first-child { flex:1 1 100% }
+  .stage-set-rows:has(.stage-set-themes) .stage-set-row-ctl:has(.stage-select) { width:100% }
+  .stage-set-rows:has(.stage-set-themes) .stage-select { width:100% }
+  .stage-set-rows:has(.stage-set-themes) .stage-set-row-desc { font-size:12px }
+}
+@container prefs (max-width:610px) {
+  .stage-set-themes .stage-set-theme { width:137px; min-height:68px; padding:10px }
+  .stage-set-row > div:first-child { flex-basis:155px }
+  .stage-set-row-ctl { justify-content:flex-start }
+}
+

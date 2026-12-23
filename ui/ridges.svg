@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="260" viewBox="0 0 320 260" fill="none" stroke="#c8d9c5" stroke-width=".85">
+<defs>
+  <path id="a" d="M-18 174 4 160 20 163 44 149 61 143 68 145 86 137 112 132 136 118 147 99 161 94 175 79 184 85 196 87 204 95 229 104 238 117 273 130 299 146 328 145"/>
+  <path id="b" d="M-12 117 20 128 54 171 88 181 119 191 145 192 166 174 196 165 217 142 231 136 239 117 252 118 268 97 274 97 290 77 320 58 344 51"/>
+  <path id="c" d="M-12 160 22 177 34 178 44 189 64 190 94 216 124 223 149 224 169 231 194 231 214 239 273 243"/>
+  <g id="v"><path d="M0 2q6 -1 10 4Q14 0 21 0"/></g>
+  <g id="contours"><use href="#b"/><use href="#b" transform="translate(3 7)"/><use href="#b" transform="translate(6 14)"/></g>
+</defs>
+<circle cx="92" cy="68" r="32" fill="#efd49a" stroke="none" opacity=".8"/>
+<g opacity=".6"><use href="#a"/><use href="#a" transform="translate(-2 6)"/><use href="#a" transform="translate(-5 12)"/><use href="#a" transform="translate(-7 18)"/></g>
+<use href="#contours"/><use href="#contours" transform="translate(14 19)"/><use href="#contours" transform="translate(23 40)"/>
+<use href="#c"/><use href="#c" transform="translate(-4 7)"/><use href="#c" transform="translate(-8 14)"/>
+<use href="#v" transform="translate(186 38)"/><use href="#v" transform="translate(214 29) scale(.72)"/><use href="#v" transform="translate(161 28) scale(.65)"/>
+<path d="M132 215h95m-54 6h129M15 84h111M0 90h94m96 128h41m-104-13h72m-52 4h32m-79-10h52"/>
+</svg>

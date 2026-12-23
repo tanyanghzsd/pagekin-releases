@@ -1,0 +1,131 @@
+/* A book's voice. The other fields in the setup sheet keep their row layout. */
+.stage-setup-sheet .stage-setup-row.pk-style {
+  display:block; min-width:0; container:voice / inline-size;
+  padding:22px 0 4px; color:var(--ink);
+}
+.pk-style .pk-voice-head,.pk-style .pk-voice-label,.pk-style .pk-voice-note,
+.pk-style summary { display:flex; align-items:center; gap:10px }
+.pk-style .pk-voice-head { flex-wrap:wrap; margin-bottom:15px; row-gap:5px }
+.pk-style .stage-setup-row-name { font-size:15px; font-weight:650 }
+.pk-voice-current { color:var(--accent); font-weight:550; font-size:12px }
+.pk-voice-scope { margin-left:auto; color:var(--ink-3); font-size:12px }
+.pk-voice-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px;
+}
+.pk-voice-card {
+  position:relative; box-sizing:border-box; display:flex; flex-direction:column;
+  gap:9px; min-width:0; padding:14px 15px 15px; cursor:pointer;
+  border:1px solid var(--rule-strong); border-radius:14px;
+  background:linear-gradient(130deg,color-mix(in srgb,var(--tone) 5%,var(--paper)),var(--paper) 80%);
+  box-shadow:0 1px 2px var(--ambient);
+  transition:background-color var(--dur-fast),border-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.pk-voice-card:hover {
+  border-color:color-mix(in srgb,var(--accent) 60%,var(--edge));
+  box-shadow:0 3px 10px var(--ambient);
+}
+.pk-style .pk-voice-card > input[type=radio] {
+  position:absolute; inset:0; width:100%; height:100%; margin:0; cursor:pointer; opacity:0;
+}
+.pk-voice-card:has(:checked) {
+  border-color:var(--accent); box-shadow:inset 0 0 0 .6px var(--accent);
+  background:color-mix(in srgb,var(--accent) 6%,var(--paper));
+}
+.pk-voice-card:has(:focus-visible) { outline:none; box-shadow:var(--focus-ring) }
+.pk-voice-label {
+  color:var(--ink); font:620 14px/1.35 var(--font-ui); overflow-wrap:anywhere;
+}
+.pk-voice-symbol,.pk-voice-check {
+  flex:none; display:grid; place-items:center; box-sizing:border-box;
+}
+.pk-voice-symbol {
+  color:color-mix(in srgb,var(--tone) 80%,var(--ink)); width:29px; height:29px;
+  background:color-mix(in srgb,var(--tone) 13%,var(--paper)); border-radius:9px;
+}
+.paper-ink[data-theme=dark] .pk-voice-symbol,html.dark .pk-voice-symbol {
+  color:color-mix(in srgb,var(--tone) 60%,white); background:color-mix(in srgb,var(--tone) 23%,var(--paper));
+}
+.pk-voice-check {
+  margin-left:auto; width:17px; height:17px; color:transparent;
+  box-shadow:inset 0 0 0 1.2px var(--edge-strong); border-radius:50%;
+}
+.pk-voice-card:has(:checked) .pk-voice-check {
+  background:var(--accent); color:var(--accent-ink); box-shadow:none;
+}
+.pk-voice-check svg { stroke-width:2.65 }
+.pk-voice-example {
+  color:var(--ink-2); font:400 14px/1.7 var(--font-prose,var(--book-face));
+  overflow-wrap:anywhere; text-wrap:balance;
+}
+.pk-voice-card[data-choice=custom] .pk-voice-example { font:400 13px/1.8 var(--font-ui) }
+.pk-voice-editor { margin:14px 0 16px }
+.pk-voice-editor .pk-voice-guidance {
+  font-size:13px; color:var(--ink-2); line-height:1.8; margin:0 0 7px;
+}
+.pk-voice-note { justify-content:space-between; margin-bottom:6px }
+.pk-voice-note label,.pk-voice-rules label {
+  font:580 13px/1.6 var(--font-ui); color:var(--ink);
+}
+.pk-style .pk-voice-note .stage-setup-ai { min-height:26px; padding-block:3px }
+.pk-style .pk-voice-rules label { display:block; margin:12px 0 6px }
+.pk-style :is(textarea,.setup-style-library textarea,.setup-style-library input) {
+  display:block; width:100%; box-sizing:border-box; border-radius:10px; padding:10px 12px;
+  border:1px solid var(--rule); background:var(--surface); color:var(--ink);
+  font:400 14px/1.7 var(--font-ui); resize:vertical;
+}
+.pk-style .pk-voice-editor textarea { field-sizing:content; min-height:46px; max-height:260px }
+.pk-style :is(textarea,.setup-style-library textarea,.setup-style-library input):focus-visible {
+  outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);
+}
+.pk-style :is(textarea,input)::placeholder { color:var(--ink-3); opacity:1 }
+.pk-style details { border-top:1px solid var(--rule); margin:0; font-size:13px; color:var(--ink-2) }
+.pk-style details[open] { padding-bottom:16px }
+.pk-style summary {
+  list-style:none; cursor:pointer; min-height:46px; font-weight:570; font-size:13px; color:var(--ink);
+}
+.pk-style summary::-webkit-details-marker { display:none }
+.pk-style summary::before {
+  content:''; flex:none; width:6px; height:6px; margin:0 3px 0 2px;
+  transform:rotate(45deg); border:solid var(--ink-3); border-width:1.5px 1.5px 0 0;
+}
+.pk-style details[open] summary::before { transform:rotate(135deg) }
+.pk-style summary:hover { color:var(--accent) }
+.pk-style summary:focus-visible { outline:2px solid var(--accent); outline-offset:1px; border-radius:6px }
+.pk-rule-count { color:var(--ink-2); font-size:12px; font-variant-numeric:tabular-nums }
+.pk-rule-auto { margin-left:auto; text-align:right; color:var(--accent); font-size:12px; font-weight:500 }
+.pk-voice-rules ol { margin:0; padding:12px 14px 12px 34px; background:var(--surface); border-radius:12px; line-height:1.9 }
+.pk-voice-rules li { list-style:decimal; padding-left:3px }
+.pk-voice-rules li::marker { color:var(--ink-3); font-variant-numeric:tabular-nums }
+.pk-style .setup-style-library fieldset { border-color:var(--edge); border-radius:12px }
+.pk-style .setup-style-library p { line-height:1.75; margin:0 0 10px }
+@container voice (width < 705px) {
+  .pk-voice-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px }
+  .pk-voice-card[data-choice=custom] { grid-column:1/-1; flex-direction:row; align-items:center }
+  .pk-voice-card[data-choice=custom] .pk-voice-label { flex:none; padding-right:0 }
+  .pk-voice-card[data-choice=custom] .pk-voice-example { margin-right:24px }
+  .pk-voice-card[data-choice=custom] .pk-voice-check { position:absolute; right:13px }
+  .pk-voice-card { padding:12px; gap:8px }
+}
+@container voice (width < 410px) {
+  .pk-voice-grid { grid-template-columns:minmax(0,1fr) }
+  .pk-voice-card,.pk-voice-card[data-choice=custom] { flex-direction:column; align-items:stretch; gap:4px }
+  .pk-voice-card[data-choice=custom] .pk-voice-check { position:static }
+  .pk-voice-card[data-choice=custom] .pk-voice-example { margin-right:0 }
+  .pk-voice-example { font-size:13px }
+  .pk-voice-scope { display:none }
+  .pk-voice-rules summary { gap:7px; flex-wrap:wrap; padding-block:8px }
+}
+@media (forced-colors:active) {
+  .pk-voice-card:has(:checked) { border:2px solid Highlight }
+  .pk-voice-card:has(:focus-visible) { outline:2px solid Highlight }
+}
+
+/* Keep the choice, example and checkmark aligned in each column. */
+.pk-voice-card { border-radius:8px; box-shadow:none }
+.pk-style .pk-voice-head { padding-block:2px 4px }
+.pk-style .stage-setup-row-name { font:650 18px/1.45 var(--book-face) }
+@container voice (width >= 950px) {
+  .pk-voice-grid { gap:12px 16px }
+  .pk-voice-card { padding:15px 17px; gap:11px }
+  .pk-voice-example { line-height:1.75 }
+}

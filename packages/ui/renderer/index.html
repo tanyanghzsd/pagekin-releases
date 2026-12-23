@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <title>Pagekin Next (V2)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 24px; background: #faf9f5; color: #1f2328; }
+    .container { max-width: 920px; margin: 0 auto; display: grid; gap: 16px; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; }
+    textarea { width: 100%; min-height: 220px; font-size: 15px; line-height: 1.7; padding: 12px; box-sizing: border-box; border: 1px solid #d1d5db; border-radius: 8px; }
+    input, button { padding: 8px 12px; border-radius: 6px; border: 1px solid #d1d5db; font-size: 14px; }
+    button { background: #2b4c8c; color: #fff; border: none; cursor: pointer; }
+    button:hover { background: #1e3a70; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .muted { color: #6b7280; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2 style="margin:0 0 8px">书童 Pagekin Next (V2 Core)</h2>
+      <div class="muted">SQLite FTS5 + 零分配增量字数统计 + Allowlisted Typed RPC</div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <input id="chapterTitle" value="第一章 初入乌坦城" style="flex:1" />
+        <button id="saveBtn">保存草稿</button>
+        <button id="finalizeBtn">定稿并入库</button>
+        <span id="wordCount" class="muted">字数: 0</span>
+      </div>
+      <div style="margin-top:12px">
+        <textarea id="editor" placeholder="开始写作…"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <input id="searchQuery" placeholder="输入关键词测试 SQLite FTS5 检索…" style="flex:1" />
+        <button id="searchBtn">检索知识库</button>
+      </div>
+      <pre id="searchResults" class="muted" style="white-space:pre-wrap;margin-top:12px"></pre>
+    </div>
+  </div>
+  <script src="./renderer.js"></script>
+</body>
+</html>
