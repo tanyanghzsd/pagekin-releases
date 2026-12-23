@@ -18,6 +18,16 @@
 
 ---
 
+> [!IMPORTANT]
+> **项目来源与上游致谢**：本项目是基于开源项目 **[EthanYoQ/Pagekin](https://github.com/EthanYoQ/Pagekin)**（书童 Pagekin，免费开源 AI 小说写作软件，适合长篇小说和网文写作，GNU GPL-3.0）`v1.5.3` 进行二次开发的长卷版分支。如果书童对你有帮助，请前往上游原仓库 **[EthanYoQ/Pagekin](https://github.com/EthanYoQ/Pagekin)** 点亮 ⭐ Star！
+
+## 演示视频 / Demo
+
+- [直接观看 / 下载演示视频 (`shutong-demo.mp4`, 9.86 MB)](https://github.com/tanyanghzsd/pagekin-releases/releases/download/v1.5.3-longscroll-1222/shutong-demo.mp4)
+- 仓库内归档路径：[`docs/assets/demo/shutong-demo.mp4`](docs/assets/demo/shutong-demo.mp4)
+
+<video src="https://github.com/tanyanghzsd/pagekin-releases/releases/download/v1.5.3-longscroll-1222/shutong-demo.mp4" controls width="100%"></video>
+
 ## 本版核心增强（长卷版 · 基于 1.5.3）
 
 本仓库完整包含**性能优化底座源码**（`src/`、`electron/`、`packages/`）与**长卷版增量改造源码**（`ui/`），并附带已打包好的 Windows x64 独立纯净发布包。
