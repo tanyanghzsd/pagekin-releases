@@ -23,10 +23,16 @@
 
 ## 演示视频 / Demo
 
-- [直接观看 / 下载演示视频 (`shutong-demo.mp4`, 9.86 MB)](https://github.com/tanyanghzsd/pagekin-releases/releases/download/v1.5.3-longscroll-1222/shutong-demo.mp4)
-- 仓库内归档路径：[`docs/assets/demo/shutong-demo.mp4`](docs/assets/demo/shutong-demo.mp4)
+<p align="center">
+  <a href="https://github.com/tanyanghzsd/pagekin-releases/releases/download/v1.5.3-longscroll-1222/shutong-demo.mp4">
+    <img src="docs/assets/demo/shutong-demo.gif" alt="书童 Pagekin 长卷版 1.5.3 功能演示（点击观看完整有声 1080P 视频）" width="100%" />
+  </a>
+</p>
 
-<video src="https://github.com/tanyanghzsd/pagekin-releases/releases/download/v1.5.3-longscroll-1222/shutong-demo.mp4" controls width="100%"></video>
+<sub>上方为 2.5 倍速览动图预览（点击画面观看完整有声 1080P 视频）。</sub>
+
+- [直接观看 / 下载完整有声 1080P 视频 (`shutong-demo.mp4`, 9.86 MB)](https://github.com/tanyanghzsd/pagekin-releases/releases/download/v1.5.3-longscroll-1222/shutong-demo.mp4)
+- 仓库内归档路径：[`docs/assets/demo/shutong-demo.mp4`](docs/assets/demo/shutong-demo.mp4)
 
 ## 本版核心增强（长卷版 · 基于 1.5.3）
 
